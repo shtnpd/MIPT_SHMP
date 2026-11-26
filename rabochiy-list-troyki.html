@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рабочий лист тройки</title>
+<style>
+/* VOICE everyday learning: a workbook that stays calm for 3 hours of work
+   IDEA a printed course workbook: blue cover band, numbered parts, ruled fields
+   PICTURE the sheet itself; a sticky bar shows progress and the save buttons
+   COLOUR white paper, ink #16181d, workbook blue #1f3fbf, signal orange #c2410c for "в форму"
+   TYPE system sans (works offline), heavy titles, 16px fields
+   LAYOUT one column up to 860px; parts stack; rows turn into cards below 600px */
+:root{color-scheme:light;--bg:#fff;--ink:#16181d;--mute:#5b6170;--line:#d6d9e0;--field:#f5f6f9;--acc:#1f3fbf;--accsoft:#e8ecfb;--hot:#c2410c;--hotsoft:#fdeee6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,4vw)}
+.cover{background:var(--acc);color:#fff;padding:28px 0 24px}
+.cover h1{font-size:clamp(28px,5vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 4px;text-wrap:balance}
+.cover p{margin:0 0 18px;opacity:.85}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:12px}
+.meta label,.roles label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;opacity:.9}
+.cover input[type=text]{background:#fff;border-color:transparent}
+.cases{display:flex;gap:6px}
+.cases label{margin:0;flex:1}
+.cases input{position:absolute;opacity:0}
+.cases span{display:flex;align-items:center;justify-content:center;height:44px;border-radius:8px;background:rgba(255,255,255,.16);font-weight:700;font-size:18px;cursor:pointer}
+.cases input:checked+span{background:#fff;color:var(--acc)}
+.cases input:focus-visible+span{outline:3px solid #ffd36b}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.roles small{display:block;font-size:13px;opacity:.8;margin-top:4px;line-height:1.35}
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:10px;padding-bottom:10px}
+.prog{flex:1 1 200px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.track{flex:1;height:8px;border-radius:4px;background:var(--field);overflow:hidden;max-width:180px}
+.track i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button.warn{color:var(--hot);border-color:var(--hot)}
+.status{font-size:13px;color:var(--mute);width:100%}
+.how{background:var(--accsoft);border-radius:10px;padding:14px 18px;margin:24px 0 8px}
+.how ol{margin:6px 0 0;padding-left:20px}
+.how li{margin:2px 0}
+.part{border-top:2px solid var(--ink);padding:22px 0 26px;break-inside:avoid}
+.part h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.part h2 b{color:var(--acc)}
+.when{font-size:13px;font-weight:600;color:var(--mute)}
+.toform{font-size:13px;font-weight:700;color:var(--hot);background:var(--hotsoft);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.hint{color:var(--mute);margin:0 0 14px;font-size:15px}
+.f{margin:0 0 14px}
+.f>label,.lbl{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+input[type=text],input[type=number],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:68px;resize:vertical;overflow:hidden;line-height:1.45}
+select{min-height:44px}
+.choice{display:flex;flex-wrap:wrap;gap:8px}
+.choice label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-weight:500}
+.choice input{width:18px;height:18px;accent-color:var(--acc)}
+.choice label:has(input:checked){border-color:var(--acc);background:var(--accsoft)}
+.ctx{display:grid;grid-template-columns:44px minmax(0,13em) minmax(0,1fr);gap:8px 10px;align-items:start;margin-bottom:10px}
+.ctx input[type=checkbox]{width:22px;height:22px;margin:11px;accent-color:var(--acc)}
+.ctx .name{padding-top:10px;font-weight:600;font-size:15px;line-height:1.3}
+.ctx .name small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.rows{display:grid;gap:8px;margin-bottom:14px}
+.row{display:grid;gap:8px;align-items:start}
+.row.head{font-size:13px;font-weight:700;color:var(--mute)}
+.r3{grid-template-columns:2.2em minmax(0,1fr) 7.5em}
+.r4{grid-template-columns:7.5em minmax(0,1fr) minmax(0,1fr)}
+.r7{grid-template-columns:minmax(0,1fr) 11em minmax(0,1fr)}
+.rn{grid-template-columns:6em minmax(0,1fr) minmax(0,1fr) 6.5em}
+.row .tag{padding-top:10px;font-weight:700;font-size:15px}
+.errs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.errs label{display:flex;gap:8px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:14px;line-height:1.3}
+.errs input{width:18px;height:18px;flex:none;accent-color:var(--acc)}
+.errs label:has(input:checked){border-color:var(--acc);background:var(--accsoft)}
+.score{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px}
+.back{background:var(--field);margin-top:8px;padding:6px 0 40px}
+.back .part{border-top-color:var(--acc)}
+.check label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--acc)}
+.map{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+.map th,.map td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.map th{font-size:13px;color:var(--mute)}
+.map td:first-child{font-weight:700;color:var(--acc);width:2em}
+.map td:nth-child(2){font-weight:600;width:34%}
+.saved-note{display:none;background:var(--hotsoft);color:var(--hot);font-weight:600;padding:10px 16px;text-align:center;font-size:14px}
+html[data-saved] .saved-note{display:block}
+@media(max-width:700px){.meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.meta .net{grid-column:1/-1}.roles{grid-template-columns:minmax(0,1fr)}.errs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bar{position:static}.ctx{grid-template-columns:44px minmax(0,1fr)}.ctx textarea{grid-column:1/-1}.row.head{display:none}.r3,.r4,.r7,.rn{grid-template-columns:minmax(0,1fr);padding:10px;border:1px solid var(--line);border-radius:10px}.row .tag{padding-top:0}.row [data-ph]::placeholder{color:var(--mute)}.map td:nth-child(2){width:auto}.part h2{font-size:21px}}
+@media print{.bar,.how,.saved-note{display:none}.cover{background:#fff;color:var(--ink);border-bottom:3px solid var(--acc);padding:8px 0}.cases span{background:#fff;border:1px solid var(--line)}.cases input:checked+span{background:var(--acc);color:#fff}.back{background:#fff}textarea{overflow:visible}input,textarea,select{background:#fff}.part{padding:12px 0}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<div class="saved-note" id="savedNote">Это сохранённая копия листа. Её можно открыть ещё раз и дописать.</div>
+<form id="ws" autocomplete="off">
+<header class="cover">
+ <div class="wrap">
+  <h1>Рабочий лист тройки</h1>
+  <p>Мастер-класс «Проектируем обучение вместе с ИИ» · ШМП ФПМИ МФТИ</p>
+  <div class="meta">
+   <div><label for="trio">Тройка № (ряд-место)</label><input type="text" id="trio" name="trio" data-l="Тройка №" placeholder="например, 4-2"></div>
+   <div><span class="lbl" style="font-size:13px;opacity:.9">Кейс</span>
+    <div class="cases">
+     <label><input type="radio" name="case" value="А" data-l="Кейс"><span>А</span></label>
+     <label><input type="radio" name="case" value="Б" data-l="Кейс"><span>Б</span></label>
+     <label><input type="radio" name="case" value="В" data-l="Кейс"><span>В</span></label>
+     <label><input type="radio" name="case" value="Г" data-l="Кейс"><span>Г</span></label>
+    </div></div>
+   <div class="net"><label for="net">Нейросеть</label><input type="text" id="net" name="net" list="nets" data-l="Нейросеть" placeholder="выберите или впишите"></div>
+  </div>
+  <datalist id="nets"><option value="ГигаЧат"><option value="Алиса AI"><option value="DeepSeek"><option value="Qwen"><option value="Le Chat"><option value="Perplexity"></datalist>
+  <div class="roles">
+   <div><label for="op">Оператор</label><input type="text" id="op" name="op" data-l="Оператор" placeholder="Фамилия Имя"><small>Печатает запросы, отправляет формы</small></div>
+   <div><label for="au">Автор</label><input type="text" id="au" name="au" data-l="Автор" placeholder="Фамилия Имя"><small>Решает, что пишем и что берём из ответов ИИ</small></div>
+   <div><label for="ex">Эксперт</label><input type="text" id="ex" name="ex" data-l="Эксперт" placeholder="Фамилия Имя"><small>Проверяет по чек-листу редактора и карте ошибок</small></div>
+  </div>
+ </div>
+</header>
+
+<div class="bar"><div class="wrap">
+ <div class="prog"><span id="progText">Заполнено 0 из 7 частей</span><span class="track"><i id="progBar"></i></span></div>
+ <div class="btns">
+  <button type="button" class="main" id="bSave">Скачать лист</button>
+  <button type="button" id="bPdf">В PDF</button>
+  <button type="button" id="bCopy">Скопировать текст</button>
+  <button type="button" class="warn" id="bClear">Очистить</button>
+ </div>
+ <div class="status" id="status" aria-live="polite">Всё, что вы пишете, сохраняется в этом браузере автоматически.</div>
+</div></div>
+
+<main class="wrap">
+ <div class="how">
+  <b>Как работать с листом</b>
+  <ol>
+   <li>Один лист на тройку. Удобнее всего держать его во второй вкладке у оператора.</li>
+   <li>Заполняйте часть, когда до неё дойдёт ведущая: первая попытка в каждом цикле идёт без подсказок.</li>
+   <li>Пишите коротко, ключевыми словами. Пометка <span class="toform">→ в форму</span> значит, что эту часть оператор переносит в форму по QR.</li>
+   <li>В конце нажмите «Скачать лист» и прикрепите файл к форме на чекпоинте 4.</li>
+  </ol>
+ </div>
+
+ <section class="part" data-p="1">
+  <h2><b>1</b> Задача <span class="when">цикл 1</span><span class="toform">→ в форму, чекпоинт 1</span></h2>
+  <div class="f"><label for="p1_prompt">Первый запрос, как написали (попытка 1)</label><textarea id="p1_prompt" name="p1_prompt" data-l="Первый запрос"></textarea></div>
+  <div class="f"><span class="lbl">Взяли бы ответ в работу?</span>
+   <div class="choice">
+    <label><input type="radio" name="p1_take" value="1 — нет" data-l="Взяли бы в работу">1 — нет</label>
+    <label><input type="radio" name="p1_take" value="2 — частично" data-l="Взяли бы в работу">2 — частично</label>
+    <label><input type="radio" name="p1_take" value="3 — да" data-l="Взяли бы в работу">3 — да</label>
+   </div></div>
+  <div class="f"><label for="p1_task">Что проектируем, для кого и зачем (1–2 предложения)</label><textarea id="p1_task" name="p1_task" data-l="Задача"></textarea></div>
+ </section>
+
+ <section class="part" data-p="2">
+  <h2><b>2</b> Пакет контекста <span class="when">цикл 1, попытка 2</span></h2>
+  <p class="hint">Отметьте поля, которые вошли в запрос, и коротко запишите, что дописали к кейсу.</p>
+  <div id="ctx"></div>
+  <div class="ctx"><input type="checkbox" id="p2_ask" name="p2_ask" data-l="Попросили ИИ сначала задать вопросы"><label class="name" for="p2_ask">Попросили ИИ сначала задать вопросы</label></div>
+  <div class="f"><label for="p2_q">Какой вопрос ИИ оказался полезным</label><textarea id="p2_q" name="p2_q" data-l="Полезный вопрос ИИ"></textarea></div>
+  <div class="f"><label for="p2_better">Стал ли второй ответ лучше первого? Чем</label><textarea id="p2_better" name="p2_better" data-l="Второй ответ лучше?"></textarea></div>
+ </section>
+
+ <section class="part" data-p="3">
+  <h2><b>3</b> Цепочка запросов <span class="when">цикл 2</span></h2>
+  <p class="hint">Один запрос — одна задача. По строке на шаг.</p>
+  <div class="rows" id="chain"><div class="row r3 head"><span>Шаг</span><span>Что просим</span><span>Помогло?</span></div></div>
+  <div class="f"><label for="p3_best">Какой запрос помог больше всего и почему</label><textarea id="p3_best" name="p3_best" data-l="Самый полезный запрос"></textarea></div>
+ </section>
+
+ <section class="part" data-p="4">
+  <h2><b>4</b> Варианты концепции <span class="when">цикл 2</span></h2>
+  <p class="hint">Сначала свои идеи, без нейросети. Потом варианты после цепочки.</p>
+  <div class="rows" id="vars"><div class="row r4 head"><span>Вариант</span><span>Идея в одном предложении</span><span>Чем отличается от остальных</span></div></div>
+  <div class="f"><label for="p4_similar">Похожи ли варианты ИИ на варианты соседей с тем же кейсом?</label><textarea id="p4_similar" name="p4_similar" data-l="Похожи на соседей?"></textarea></div>
+  <div class="f"><label for="p4_pick">Берём в доработку: какой вариант и почему</label><textarea id="p4_pick" name="p4_pick" data-l="Берём в доработку"></textarea></div>
+ </section>
+
+ <section class="part" data-p="5">
+  <h2><b>5</b> Оценка по критериям <span class="when">цикл 3</span><span class="toform">→ в форму, чекпоинт 3</span></h2>
+  <div class="f"><span class="lbl">ИИ в том же чате: балл из 10 и главное замечание</span>
+   <div class="score"><input type="number" min="0" max="10" id="p5_score" name="p5_score" data-l="Балл от ИИ" placeholder="балл" aria-label="Балл от ИИ"><input type="text" id="p5_ai" name="p5_ai" data-l="Главное замечание ИИ" placeholder="главное замечание" aria-label="Главное замечание ИИ"></div></div>
+  <div class="f"><span class="lbl">Эксперт по карте ошибок: какие ошибки нашли (карта внизу)</span><div class="errs" id="errs"></div></div>
+  <div class="f"><span class="lbl">Строгий рецензент в новом чате нашёл то, чего не заметили мы?</span>
+   <div class="choice">
+    <label><input type="radio" name="p5_rev" value="нет" data-l="Рецензент нашёл новое">нет</label>
+    <label><input type="radio" name="p5_rev" value="да" data-l="Рецензент нашёл новое">да</label>
+   </div></div>
+  <div class="f"><label for="p5_revwhat">Что именно нашёл рецензент</label><textarea id="p5_revwhat" name="p5_revwhat" data-l="Что нашёл рецензент"></textarea></div>
+  <div class="f"><label for="p5_accept">Какие замечания принимаем</label><textarea id="p5_accept" name="p5_accept" data-l="Принимаем замечания"></textarea></div>
+ </section>
+
+ <section class="part" data-p="6">
+  <h2><b>6</b> Доработанная концепция <span class="when">цикл 4</span><span class="toform">→ в форму, чекпоинт 4</span></h2>
+  <div class="f"><label for="p6_idea">Идея в одном предложении</label><textarea id="p6_idea" name="p6_idea" data-l="Идея"></textarea></div>
+  <div class="f"><span class="lbl">Результаты обучения: 3–5, каждый начинается с глагола действия</span><div class="rows" id="res"></div></div>
+  <div class="f"><label for="p6_mod">Логика модулей: от чего к чему идём</label><textarea id="p6_mod" name="p6_mod" data-l="Логика модулей"></textarea></div>
+  <div class="f"><label for="p6_final">Итоговое задание и какие результаты оно проверяет (номера)</label><textarea id="p6_final" name="p6_final" data-l="Итоговое задание"></textarea></div>
+ </section>
+
+ <section class="part" data-p="7">
+  <h2><b>7</b> Журнал решений <span class="when">цикл 4</span><span class="toform">→ в форму, чекпоинт 4</span></h2>
+  <div class="rows" id="log"><div class="row r7 head"><span>Что предложил ИИ</span><span>Решение</span><span>Почему</span></div></div>
+  <div class="f"><label for="p7_nodeleg">Что мы не стали бы делегировать ИИ и почему</label><textarea id="p7_nodeleg" name="p7_nodeleg" data-l="Не стали бы делегировать ИИ"></textarea></div>
+  <h3 style="font-size:18px;margin:22px 0 4px">Комментарии соседей</h3>
+  <p class="hint">Пишет тройка из ряда сзади, прямо на этом экране.</p>
+  <div class="rows" id="nb"><div class="row rn head"><span>Тройка №</span><span>Что сильное</span><span>Что бы проверили</span><span>Ошибка №</span></div></div>
+ </section>
+</main>
+
+<div class="back"><div class="wrap">
+ <section class="part">
+  <h2>Чек-лист редактора <span class="when">эксперт, цикл 1</span></h2>
+  <div class="check" id="chk"></div>
+ </section>
+ <section class="part">
+  <h2>Карта ошибок ИИ <span class="when">эксперт, циклы 3 и 4</span></h2>
+  <div style="overflow-x:auto"><table class="map"><thead><tr><th>№</th><th>Ошибка</th><th>Как заметить</th></tr></thead><tbody id="map"></tbody></table></div>
+ </section>
+</div></div>
+</form>
+
+<script>
+{
+const CTX=[["role","Роль и задача",""],["aud","Аудитория","кто, сколько, с каким опытом"],["prob","Проблема","что сейчас не работает"],["lim","Ограничения","часы, формат, что нельзя менять"],["res","Результаты обучения",""],["fmt","Формат ответа",""]];
+const ERR=[["Низкий уровень целей","Глаголы «знать», «понимать», «описывать»; нет «анализировать», «оценивать», «создавать»"],["Разрыв цели и оценки","Цель есть, а в итоговом задании её никто не проверяет"],["Нереалистичная нагрузка","Не помещается в часы — у студентов или у преподавателей. Посчитайте"],["Нарушены ограничения","Очное в онлайне, меняет то, что менять нельзя, забыл про автопроверку или размер группы"],["Педагогические мифы","«Стили обучения», «визуалы и аудиалы», «люди помнят 10% прочитанного»"],["Однообразие","Варианты отличаются только названиями; у соседей такие же"],["Выдуманные или искажённые источники","Ссылка не открывается или в ней написано другое"],["Согласие с пользователем","Меняет оценку вслед за вашим мнением, не спорит с сомнительными требованиями заказчика"]];
+const CHK=["Заполнены все 6 полей пакета контекста","Есть цифры: часы, число студентов","Сказано, что нельзя менять","Сказано, в каком виде нужен ответ"];
+const VARS=["Наша идея 1","Наша идея 2","От ИИ, 1","От ИИ, 2","От ИИ, 3"];
+const $=id=>document.getElementById(id);
+const add=(id,html)=>$(id).insertAdjacentHTML("beforeend",html);
+const ta=(n,l,ph)=>`<textarea name="${n}" data-l="${l}" aria-label="${l}"${ph?` placeholder="${ph}" data-ph`:""}></textarea>`;
+const form=$("ws");
+const KEY="shmp-ai-worksheet-v1";
+const SAVED=document.documentElement.hasAttribute("data-saved");
+
+if(!$("ctx").children.length){
+ add("ctx",CTX.map(([k,n,s])=>`<div class="ctx"><input type="checkbox" id="p2_${k}_on" name="p2_${k}_on" data-l="${n}: в запросе"><label class="name" for="p2_${k}_on">${n}${s?`<small>${s}</small>`:""}</label>${ta("p2_"+k,n,"что дописали")}</div>`).join(""));
+ add("chain",[1,2,3,4,5].map(i=>`<div class="row r3"><span class="tag">${i}</span>${ta("p3_s"+i,"Шаг "+i,"шаг "+i+": что просим")}<select name="p3_h${i}" data-l="Шаг ${i}: помогло?" aria-label="Шаг ${i}: помогло?"><option value="">помогло?</option><option>+ помогло</option><option>– не помогло</option></select></div>`).join(""));
+ add("vars",VARS.map((v,i)=>`<div class="row r4"><span class="tag">${v}</span>${ta("p4_i"+i,v+": идея","идея")}${ta("p4_d"+i,v+": отличие","чем отличается")}</div>`).join(""));
+ add("errs",ERR.map(([n],i)=>`<label><input type="checkbox" name="p5_e${i+1}" data-l="Ошибка ${i+1}: ${n}"><span><b>${i+1}</b> ${n}</span></label>`).join(""));
+ add("res",[1,2,3,4,5].map(i=>`<div class="row"><input type="text" name="p6_r${i}" data-l="Результат ${i}" aria-label="Результат ${i}" placeholder="${i}. ${i>3?"если есть":"глагол + что именно"}"></div>`).join(""));
+ add("log",[1,2,3,4].map(i=>`<div class="row r7">${ta("p7_s"+i,"Решение "+i+": что предложил ИИ","что предложил ИИ")}<select name="p7_d${i}" data-l="Решение ${i}" aria-label="Решение ${i}"><option value="">решение…</option><option>приняли</option><option>изменили</option><option>отклонили</option></select>${ta("p7_w"+i,"Решение "+i+": почему","почему")}</div>`).join(""));
+ add("nb",[1,2].map(i=>`<div class="row rn"><input type="text" name="n${i}_t" data-l="Соседи ${i}: тройка" aria-label="Тройка соседей" placeholder="тройка №">${ta("n"+i+"_s","Соседи "+i+": сильное","что сильное")}${ta("n"+i+"_c","Соседи "+i+": проверили бы","что бы проверили")}<input type="text" name="n${i}_e" data-l="Соседи ${i}: ошибка №" aria-label="Номер ошибки" placeholder="№"></div>`).join(""));
+ add("chk",CHK.map((c,i)=>`<label><input type="checkbox" name="chk${i}" data-l="Чек-лист: ${c}">${c}</label>`).join(""));
+ add("map",ERR.map(([n,h],i)=>`<tr><td>${i+1}</td><td>${n}</td><td>${h}</td></tr>`).join(""));
+}
+
+const fields=()=>[...form.elements].filter(e=>e.name);
+function collect(){const s={};for(const e of fields()){if(e.type==="radio"){if(e.checked)s[e.name]=e.value}else if(e.type==="checkbox")s[e.name]=e.checked;else s[e.name]=e.value}return s}
+function apply(s){for(const e of fields()){const v=s[e.name];if(v===undefined)continue;if(e.type==="radio")e.checked=e.value===v;else if(e.type==="checkbox")e.checked=!!v;else e.value=v}}
+function grow(t){t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px"}
+function growAll(){form.querySelectorAll("textarea").forEach(grow)}
+function filled(el){return [...el.querySelectorAll("[name]")].some(e=>e.type==="checkbox"||e.type==="radio"?e.checked:e.value.trim())}
+function progress(){const ps=[...form.querySelectorAll(".part[data-p]")];const n=ps.filter(filled).length;$("progText").textContent=`Заполнено ${n} из ${ps.length} частей`;$("progBar").style.width=(n/ps.length*100)+"%"}
+const say=t=>{$("status").textContent=t};
+const now=()=>new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+function store(){if(SAVED)return;try{localStorage.setItem(KEY,JSON.stringify(collect()));say("Сохранено в этом браузере · "+now())}catch(e){say("Браузер не даёт сохранять автоматически: не закрывайте вкладку и скачайте лист в конце.")}}
+
+if(!SAVED){try{const raw=localStorage.getItem(KEY);if(raw)apply(JSON.parse(raw))}catch(e){}}
+growAll();progress();
+let tmr;
+form.addEventListener("input",e=>{if(e.target.tagName==="TEXTAREA")grow(e.target);progress();clearTimeout(tmr);tmr=setTimeout(store,400)});
+form.addEventListener("change",()=>{progress();store()});
+form.addEventListener("submit",e=>e.preventDefault());
+window.addEventListener("resize",growAll);
+
+function bake(){
+ const s=collect();const doc=document.documentElement.cloneNode(true);
+ for(const e of doc.querySelectorAll("[name]")){const v=s[e.name];
+  if(e.type==="radio"||e.type==="checkbox"){const on=e.type==="radio"?e.value===v:!!v;on?e.setAttribute("checked",""):e.removeAttribute("checked")}
+  else if(e.tagName==="TEXTAREA"){e.textContent=v||"";e.removeAttribute("style")}
+  else if(e.tagName==="SELECT"){for(const o of e.options){o.value===v?o.setAttribute("selected",""):o.removeAttribute("selected")}}
+  else e.setAttribute("value",v||"")}
+ doc.setAttribute("data-saved",new Date().toISOString());
+ doc.querySelector("#status").textContent="Сохранённая копия от "+new Date().toLocaleString("ru-RU");
+ return "<!DOCTYPE html>\n"+doc.outerHTML;
+}
+function fname(){const s=collect();const c=x=>(x||"").trim().replace(/[^\p{L}\p{N}-]+/gu,"-").replace(/^-+|-+$/g,"");return `лист_тройка-${c(s.trio)||"без-номера"}_кейс-${c(s.case)||"X"}.html`}
+$("bSave").addEventListener("click",()=>{
+ const s=collect();if(!s.trio||!s.case){say("Впишите номер тройки и выберите кейс наверху, иначе файл не найти.");$("trio").focus();return}
+ try{const b=new Blob([bake()],{type:"text/html;charset=utf-8"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);say("Файл «"+fname()+"» скачан. Прикрепите его к форме, чекпоинт 4.")}
+ catch(e){say("Не получилось скачать. Нажмите «В PDF» или «Скопировать текст» и вставьте его в форму.")}
+});
+$("bPdf").addEventListener("click",()=>{growAll();try{window.print()}catch(e){say("Печать недоступна. Нажмите «Скачать лист».")}});
+function asText(){
+ const out=[];let cur=null;const seen=new Set();
+ for(const e of fields()){
+  const sec=e.closest("section,header");const h=sec&&sec.querySelector("h1,h2");const title=h?h.textContent.replace(/→.*$/,"").replace(/\s+/g," ").trim():"";
+  let v;if(e.type==="radio"){if(seen.has(e.name))continue;seen.add(e.name);const c=form.querySelector(`input[name="${e.name}"]:checked`);v=c?c.value:""}
+  else if(e.type==="checkbox")v=e.checked?"да":"";else v=e.value.trim();
+  if(!v)continue;if(title!==cur){out.push("","== "+title+" ==");cur=title}
+  out.push(e.dataset.l+": "+v)}
+ return out.join("\n").trim();
+}
+$("bCopy").addEventListener("click",async()=>{const t=asText();if(!t){say("Лист пока пустой.");return}
+ try{await navigator.clipboard.writeText(t);say("Текст скопирован. Вставьте его в поле формы.")}
+ catch(e){const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}x.remove();say(ok?"Текст скопирован. Вставьте его в поле формы.":"Не удалось скопировать. Нажмите «Скачать лист».")}});
+let armed=false,armT;
+$("bClear").addEventListener("click",()=>{const b=$("bClear");
+ if(!armed){armed=true;b.textContent="Точно очистить? Нажмите ещё раз";armT=setTimeout(()=>{armed=false;b.textContent="Очистить"},4000);return}
+ clearTimeout(armT);armed=false;b.textContent="Очистить";form.reset();for(const e of form.querySelectorAll("textarea"))e.value="";try{localStorage.removeItem(KEY)}catch(e){}growAll();progress();say("Лист очищен.")});
+}
+</script>
+</body>
+</html>

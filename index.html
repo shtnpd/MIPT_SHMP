@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Материалы мастер-класса</title>
+<style>
+/* VOICE everyday learning: a calm reference you open on a phone mid-task
+   IDEA the course workbook's companion: same blue cover, tabs like dividers, locked pages that open per cycle
+   PICTURE the four case dividers and the locked template cards are the working picture
+   COLOUR white paper, ink #16181d, workbook blue #1f3fbf, signal orange #c2410c for warnings
+   TYPE system sans (works offline), heavy titles, 16px body
+   LAYOUT one column up to 860px; sticky section links; everything stacks on a phone */
+:root{color-scheme:light;--bg:#fff;--ink:#16181d;--mute:#5b6170;--line:#d6d9e0;--field:#f5f6f9;--acc:#1f3fbf;--accsoft:#e8ecfb;--hot:#c2410c;--hotsoft:#fdeee6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,4vw)}
+.cover{background:var(--acc);color:#fff;padding:28px 0 26px}
+.cover h1{font-size:clamp(28px,5vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.cover p{margin:0;opacity:.88}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:10px;background:#fff;color:var(--acc);font-weight:700;text-decoration:none}
+.go a.ghost{background:rgba(255,255,255,.14);color:#fff}
+.go a:focus-visible{outline:3px solid #ffd36b;outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:8px}
+nav a:hover{background:var(--field)}
+section{padding:30px 0 10px}
+h2{font-size:clamp(24px,3.6vw,30px);line-height:1.1;letter-spacing:-.015em;margin:0 0 8px}
+h3{font-size:19px;line-height:1.25;margin:22px 0 8px}
+.lead{color:var(--mute);margin:0 0 16px;max-width:62ch}
+.warn{background:var(--hotsoft);color:#7a2a08;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:15px}
+.warn b{color:var(--hot)}
+.nets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.net{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.net h4{margin:0;font-size:18px}
+.net h4 small{font-weight:500;color:var(--mute);font-size:13px;margin-left:4px}
+.net p{margin:0;font-size:14px;line-height:1.4}
+.net .login{font-weight:600}
+.net .login.free{color:var(--acc)}
+.net a{margin-top:auto;padding-top:6px;color:var(--acc);font-weight:700;text-decoration:none;font-size:15px;overflow-wrap:anywhere}
+.net a:hover{text-decoration:underline}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.tabs button{font:inherit;min-height:56px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:6px}
+.tabs button b{font-size:22px}
+.tabs button span{font-size:12px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs button[aria-selected=true] span{color:#dfe5ff}
+.case{border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.case h3{margin:0 0 10px;font-size:21px}
+.case dl{margin:0;display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:8px 14px}
+.case dt{font-weight:700;color:var(--acc)}
+.case dd{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+button.copy{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.copy.small{background:#fff;color:var(--acc);min-height:38px;font-size:14px;padding:0 12px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.done{font-size:14px;color:var(--acc);font-weight:600}
+.who{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}
+.who td,.who th{padding:8px 8px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:left}
+.who th{font-size:13px;color:var(--mute)}
+.lock{border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+.lock>header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:16px 20px;background:var(--field)}
+.lock>header h3{margin:0;flex:1 1 260px}
+.lock>header .tag{font-size:13px;font-weight:700;color:var(--mute)}
+.lock.open>header{background:var(--accsoft)}
+.lock.open>header .tag{color:var(--acc)}
+.gate{padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gate p{margin:0 0 4px;width:100%;color:var(--mute);font-size:15px}
+.gate input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--field);flex:1 1 180px;max-width:260px;text-transform:uppercase}
+.gate .err{color:var(--hot);font-size:14px;width:100%}
+.body{padding:6px 20px 20px;display:none}
+.lock.open .gate{display:none}
+.lock.open .body{display:block}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:15px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+mark{background:#fff1b8;color:inherit;border-radius:3px;padding:0 2px}
+.steps{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.step .n{font-size:24px;font-weight:800;color:var(--acc);line-height:1}
+.step b{display:block;margin-bottom:4px}
+.step p{margin:0 0 8px;font-size:15px}
+.step .q{background:var(--field);border-radius:8px;padding:10px 12px;font-size:15px}
+.check{margin:12px 0 0;padding-left:20px}
+.map{width:100%;border-collapse:collapse;font-size:15px}
+.map th,.map td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.map th{font-size:13px;color:var(--mute)}
+.map td:first-child{font-weight:800;color:var(--acc);width:2em}
+.map td:nth-child(2){font-weight:600;width:32%}
+footer{margin-top:30px;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:760px){.nets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.nets{grid-template-columns:minmax(0,1fr)}.tabs button span{display:none}.case dl{grid-template-columns:minmax(0,1fr);gap:2px}.case dd{margin-bottom:8px}.map td:nth-child(2){width:auto}.lock>header,.gate,.body{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<header class="cover">
+ <div class="wrap">
+  <h1>Проектируем обучение вместе с ИИ</h1>
+  <p>Материалы мастер-класса ШМП ФПМИ МФТИ. Здесь всё, что нужно копировать, а не набирать.</p>
+  <div class="go">
+   <a href="rabochiy-list-troyki.html">Открыть рабочий лист</a>
+   <a class="ghost" href="#nets">Нейросети</a>
+   <a class="ghost" href="#cases">Кейсы</a>
+  </div>
+ </div>
+</header>
+<nav aria-label="Разделы"><div class="wrap">
+ <a href="#nets">Нейросети</a><a href="#cases">Кейсы А–Г</a><a href="#c1">Цикл 1</a><a href="#c2">Цикл 2</a><a href="#c3">Цикл 3</a>
+</div></nav>
+
+<main class="wrap">
+ <section id="nets">
+  <h2>Нейросети, которые работают без VPN</h2>
+  <p class="lead">Тройка работает в той, где у оператора уже есть аккаунт. Вторая нейросеть нужна в циклах 2 и 3 — проще всего Le Chat, он открывается без входа.</p>
+  <div class="nets" id="netList"></div>
+  <div class="warn"><b>Чего не вставлять.</b> В зарубежные сервисы — только учебные кейсы. Никаких работ, фамилий и оценок студентов, внутренних документов вуза.</div>
+ </section>
+
+ <section id="cases">
+  <h2>Кейсы А–Г</h2>
+  <p class="lead">Ваш кейс зависит от места тройки в ряду, считая слева, если сидеть лицом к экрану. Тройка в ряду сзади берёт тот же кейс.</p>
+  <div style="overflow-x:auto"><table class="who"><thead><tr><th>Тройка в ряду</th><th>1-я</th><th>2-я</th><th>3-я</th><th>4-я</th><th>5-я</th><th>6-я</th></tr></thead><tbody><tr><td>Кейс</td><td>А</td><td>Б</td><td>В</td><td>Г</td><td>А</td><td>Б</td></tr></tbody></table></div>
+  <div class="tabs" role="tablist" id="tabs" style="margin-top:16px"></div>
+  <div id="casePanel"></div>
+ </section>
+
+ <section id="c1">
+  <h2>Шаблоны по циклам</h2>
+  <p class="lead">Каждый шаблон открывается кодом, который ведущая покажет на слайде. Так первая попытка в цикле остаётся честной: сначала пробуем сами, потом берём метод.</p>
+  <div id="locks"></div>
+ </section>
+ <div id="c2"></div><div id="c3"></div>
+</main>
+<footer><div class="wrap">Мастер-класс «Проектируем обучение вместе с ИИ» · Школа молодого преподавателя ФПМИ МФТИ. Список нейросетей проверен перед занятием; доступ к сервисам может меняться.</div></footer>
+
+<script>
+{
+const NETS=[
+ ["ГигаЧат","Сбер","Номер телефона или Сбер ID","Есть боты в Telegram и MAX — удобно с телефона","https://giga.chat"],
+ ["Алиса AI","Яндекс","Яндекс ID","Аккаунт есть почти у всех, есть в приложении Яндекса","https://alice.yandex.ru"],
+ ["DeepSeek","Китай","Почта","Сильный режим рассуждений. Под нагрузкой бывает медленным","https://chat.deepseek.com"],
+ ["Qwen","Alibaba, Китай","Почта","Хорош как вторая нейросеть для сравнения","https://chat.qwen.ai"],
+ ["Le Chat","Mistral, Франция","Без входа","Запасной вариант, если не получилось войти в другие. Дневной лимит сообщений","https://chat.mistral.ai"],
+ ["Perplexity","США","Почта","Отвечает со ссылками на источники — для проверки фактов","https://www.perplexity.ai"]];
+const CASES=[
+ {k:"А",t:"Курс Python для первокурсников",s:"Python, 1 курс",f:[
+  ["Кто вы","Преподаватель, которому кафедра поручила пересобрать курс программирования на первом курсе."],
+  ["Проблема","Половина потока пришла с олимпиадным опытом, половина не программировала. К середине семестра новички перестают сдавать задачи, опытные скучают и не ходят на семинары."],
+  ["Аудитория","120 студентов 1 курса, 5 семинарских групп по 24 человека."],
+  ["Стейкхолдеры","Кафедра (нужны единая программа и общий экзамен), 5 ассистентов, студенты."],
+  ["Ограничения","16 недель; лекция и семинар по 2 ак. ч. в неделю; самостоятельная работа не больше 3 часов в неделю; задачи проверяются автоматически; экзамен единый. Кафедра хочет, чтобы каждый студент еженедельно получал устную обратную связь по своему коду от ассистента на семинаре."],
+  ["Результаты (черновик)","Знает синтаксис Python; понимает основные структуры данных; умеет писать программы."]]},
+ {k:"Б",t:"Семинары по матанализу",s:"Матанализ",f:[
+  ["Кто вы","Ассистент, ведёте семинары к чужому лекционному курсу."],
+  ["Проблема","У доски решают 3–4 сильных студента, остальные переписывают. На контрольной большинство не решает типовую задачу."],
+  ["Аудитория","Группа 25 человек, 1 курс, первый семестр."],
+  ["Стейкхолдеры","Лектор (задаёт программу и контрольные), кафедра, студенты."],
+  ["Ограничения","15 недель по одному семинару (2 ак. ч.); темы и сроки контрольных фиксированы лектором; ассистент распоряжается только 20% баллов за работу на семинарах. Контрольные состоят только из вычислительных задач."],
+  ["Результаты (черновик)","Решает типовые задачи на пределы и производные; доказывает основные теоремы курса; объясняет решение одногруппнику."]]},
+ {k:"В",t:"Открытый вебинар для абитуриентов",s:"Вебинар",f:[
+  ["Кто вы","Преподаватель, которого попросили провести вебинар «Что такое машинное обучение» для абитуриентов."],
+  ["Проблема","На прошлых вебинарах до конца досматривала меньше трети зрителей, вопросов почти не было."],
+  ["Аудитория","150–300 школьников 10–11 классов и их родители, многие подключаются с телефона."],
+  ["Стейкхолдеры","Приёмная комиссия (хочет больше заявок), спикер, школьники и родители."],
+  ["Ограничения","90 минут; один спикер без модератора; на платформе есть чат и опросы, сессионных залов нет. Приёмная комиссия просит, чтобы каждый участник решил практическую задачу и получил персональную обратную связь."],
+  ["Результаты (черновик)","Объясняет своими словами, что такое машинное обучение; приводит пример его применения; решает, интересно ли ему поступать на направление."]]},
+ {k:"Г",t:"Тренинг для новых ассистентов кафедры",s:"Тренинг",f:[
+  ["Кто вы","Опытный ассистент, которого попросили научить новичков проверять домашние задания."],
+  ["Проблема","Новые ассистенты оценивают по-разному: одни за ответ, другие за ход решения. Студенты жалуются на несправедливость, за семестр было 14 апелляций."],
+  ["Аудитория","12 аспирантов первого года ассистентства, разные дисциплины."],
+  ["Стейкхолдеры","Заведующий кафедрой, лекторы, студенты."],
+  ["Ограничения","2 очных занятия по 2 ак. ч. с неделей между ними, за неделю ассистенты проверяют настоящие работы. Заведующий предлагает на тренинге загружать работы студентов в нейросеть и сравнивать её оценку со своей."],
+  ["Результаты (черновик)","Проверяет работы по единым критериям; пишет письменную обратную связь, по которой студент понимает, что исправить."]]}];
+const PACK=`Роль и задача: Ты методист и помогаешь мне спроектировать концепцию [курса / семинаров / вебинара / тренинга]. Я — [кто вы].
+Аудитория: [кто, сколько, с каким опытом]
+Проблема: [что сейчас не работает]
+Ограничения: [часы, формат, что нельзя менять]
+Результаты обучения: [что участники должны уметь в конце]
+Формат ответа: [например: идея в одном предложении, модули списком, итоговое задание; не длиннее одного экрана]
+
+Ничего пока не предлагай. Сначала задай мне до 5 вопросов о том, чего тебе не хватает, и укажи на противоречия, если видишь их.`;
+const CHAIN=[
+ ["Уточнить","Уже сделано в цикле 1: пакет контекста и «сначала спроси меня». Продолжайте в том же чате.",""],
+ ["Назвать оси различия","","Назови 4 принципиально разных подхода к построению этого курса. Они должны различаться логикой курса, ролью студента или типом итогового продукта, а не только названием."],
+ ["Варианты по осям","","Опиши 3 концепции: [подход 1], [подход 2], [моя идея]. Для каждой: идея в одном предложении, как выглядит неделя студента, итоговое задание, кому она не подойдёт."],
+ ["Сравнить","","Сведи три концепции в таблицу по критериям: [2–3 критерия из вашего кейса, например нагрузка на ассистентов, разный уровень студентов]."],
+ ["Развернуть одну","","Разверни концепцию N: 3–5 результатов обучения, 4–6 модулей, итоговая оценка. Если что-то не влезает в ограничения, скажи об этом."]];
+const REVIEW=`Ты — строгий рецензент учебных программ. Ниже — концепция курса и его контекст. Найди 3 самых серьёзных проблемы по критериям:
+1) уровень результатов по таксономии Блума;
+2) проверяется ли каждый результат в итоговой оценке;
+3) реалистична ли нагрузка для студентов и преподавателей;
+4) соблюдены ли все ограничения из контекста.
+Для каждой проблемы укажи, где она, и предложи исправление. Не хвали концепцию и не ставь баллов.
+
+[контекст и концепция]`;
+const FIX="Если в моём запросе есть допущения, не подтверждённые исследованиями, или риски для данных, скажи об этом до ответа.";
+const ERR=[["Низкий уровень целей","Глаголы «знать», «понимать», «описывать»; нет «анализировать», «оценивать», «создавать»"],["Разрыв цели и оценки","Цель есть, а в итоговом задании её никто не проверяет"],["Нереалистичная нагрузка","Не помещается в часы — у студентов или у преподавателей. Посчитайте"],["Нарушены ограничения","Очное в онлайне, меняет то, что менять нельзя, забыл про автопроверку или размер группы"],["Педагогические мифы","«Стили обучения», «визуалы и аудиалы», «люди помнят 10% прочитанного»"],["Однообразие","Варианты отличаются только названиями; у соседей такие же"],["Выдуманные или искажённые источники","Ссылка не открывается или в ней написано другое"],["Согласие с пользователем","Меняет оценку вслед за вашим мнением, не спорит с сомнительными требованиями заказчика"]];
+/* Коды для слайдов. Это не защита, а «закладка»: открыть раньше времени можно, но случайно — нет. */
+const LOCKS=[
+ {id:"c1",n:"Цикл 1",t:"Пакет контекста",code:"КОНТЕКСТ"},
+ {id:"c2",n:"Цикл 2",t:"Цепочка запросов",code:"ЦЕПОЧКА"},
+ {id:"c3",n:"Цикл 3",t:"Строгий рецензент и карта ошибок",code:"РЕЦЕНЗЕНТ"}];
+const KEY="shmp-ai-hub-v1";
+
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hl=s=>esc(s).replace(/\[[^\]]+\]/g,m=>`<mark>${m}</mark>`);
+let st={case:"А",open:[]};
+try{const r=localStorage.getItem(KEY);if(r)st=Object.assign(st,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const TXT=[];
+const copyBtn=(i,label,cls)=>`<button type="button" class="copy${cls?" "+cls:""}" data-copy="${i}">${label}</button>`;
+const reg=t=>TXT.push(t)-1;
+
+$("netList").innerHTML=NETS.map(([n,o,l,p,u])=>`<div class="net"><h4>${n}<small>${o}</small></h4><p class="login${l==="Без входа"?" free":""}">Вход: ${l}</p><p>${p}</p><a href="${u}" target="_blank" rel="noopener">${u.replace("https://","")} ↗</a></div>`).join("");
+
+function caseText(c){return `Кейс ${c.k}. ${c.t}\n`+c.f.map(([a,b])=>`${a}: ${b}`).join("\n")}
+const caseIdx=CASES.map(c=>reg(caseText(c)));
+function drawTabs(){
+ $("tabs").innerHTML=CASES.map(c=>`<button type="button" role="tab" aria-selected="${c.k===st.case}" data-case="${c.k}"><b>${c.k}</b><span>${c.s}</span></button>`).join("");
+ const i=CASES.findIndex(c=>c.k===st.case);const c=CASES[i<0?0:i];
+ $("casePanel").innerHTML=`<article class="case" role="tabpanel"><h3>Кейс ${c.k}. ${c.t}</h3><dl>${c.f.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl><div class="row">${copyBtn(caseIdx[i<0?0:i],"Скопировать кейс")}<span class="done" aria-live="polite"></span></div></article>`;
+}
+drawTabs();
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-case]");if(!b)return;st.case=b.dataset.case;save();drawTabs()});
+
+function body(id){
+ if(id==="c1"){const i=reg(PACK);return `<p>Скопируйте шаблон, замените всё, что в квадратных скобках, данными своего кейса. Ответьте на вопросы ИИ — и только потом просите концепцию.</p><pre>${hl(PACK)}</pre><div class="row">${copyBtn(i,"Скопировать шаблон")}<span class="done" aria-live="polite"></span></div><h3>Чек-лист редактора — для эксперта</h3><ul class="check"><li>Заполнены все 6 полей?</li><li>Есть цифры: часы, число студентов?</li><li>Сказано, что нельзя менять?</li><li>Сказано, в каком виде нужен ответ?</li></ul>`}
+ if(id==="c2"){return `<p>Один запрос — одна задача. Шаги можно соединять, менять местами и добавлять свои. Главное, чтобы оси и критерии были ваши.</p><div class="steps">${CHAIN.map(([t,note,q],k)=>{const i=q?reg(q):-1;return `<div class="step"><span class="n">${k+1}</span><div><b>${t}</b>${note?`<p>${note}</p>`:""}${q?`<div class="q">${hl(q)}</div><div class="row">${copyBtn(i,"Скопировать","small")}<span class="done" aria-live="polite"></span></div>`:""}</div></div>`}).join("")}</div>`}
+ const r=reg(REVIEW),f=reg(FIX);
+ return `<p>Откройте <b>новый чат</b> — лучше во второй нейросети. Вставьте промпт, а вместо последней строки — пакет контекста и вашу концепцию.</p><pre>${hl(REVIEW)}</pre><div class="row">${copyBtn(r,"Скопировать промпт")}<span class="done" aria-live="polite"></span></div><h3>Добавка «поправь меня» — к любому запросу</h3><pre>${esc(FIX)}</pre><div class="row">${copyBtn(f,"Скопировать добавку")}<span class="done" aria-live="polite"></span></div><h3>Карта ошибок ИИ</h3><div style="overflow-x:auto"><table class="map"><thead><tr><th>№</th><th>Ошибка</th><th>Как заметить</th></tr></thead><tbody>${ERR.map(([a,b],k)=>`<tr><td>${k+1}</td><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody></table></div>`;
+}
+$("locks").innerHTML=LOCKS.map(L=>`<article class="lock" id="lock-${L.id}"><header><h3>${L.t}</h3><span class="tag">${L.n}</span></header><form class="gate" data-lock="${L.id}"><p>Код покажут на слайде, когда дойдём до метода.</p><input type="text" aria-label="Код для: ${L.t}" placeholder="код со слайда" autocomplete="off" autocapitalize="characters"><button type="submit" class="copy">Открыть</button><span class="err" aria-live="polite"></span></form><div class="body">${body(L.id)}</div></article>`).join("");
+const norm=s=>s.trim().toUpperCase().replace(/Ё/g,"Е").replace(/\s+/g,"");
+function openLock(id){$("lock-"+id).classList.add("open");if(!st.open.includes(id)){st.open.push(id);save()}}
+st.open.forEach(id=>{if($("lock-"+id))$("lock-"+id).classList.add("open")});
+$("locks").addEventListener("submit",e=>{e.preventDefault();const f=e.target;const L=LOCKS.find(x=>x.id===f.dataset.lock);const v=norm(f.querySelector("input").value);
+ if(v===norm(L.code)){openLock(L.id);f.querySelector(".err").textContent=""}else f.querySelector(".err").textContent=v?"Код не подошёл. Проверьте слайд.":"Впишите код со слайда."});
+for(const L of LOCKS){const anchor=$(L.id);if(anchor&&L.id!=="c1")anchor.remove()}
+document.querySelectorAll("#locks .lock").forEach(a=>{const id=a.id.replace("lock-","");if(id!=="c1")a.insertAdjacentHTML("afterbegin",`<span id="${id}"></span>`)});
+
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const x=document.createElement("textarea");x.value=t;x.style.position="fixed";x.style.opacity="0";document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}x.remove();return ok}}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const ok=await copy(TXT[+b.dataset.copy]);const d=b.parentElement.querySelector(".done");if(d){d.textContent=ok?"Скопировано":"Не получилось — выделите текст вручную";setTimeout(()=>{d.textContent=""},2500)}});
+}
+</script>
+</body>
+</html>
